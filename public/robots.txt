@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ram-desing-f8e0a7bc.zappy5.app/sitemap.xml

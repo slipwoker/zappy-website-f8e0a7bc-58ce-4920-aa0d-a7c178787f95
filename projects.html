@@ -1,0 +1,690 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>פרויקטים - RAM DESING</title>
+  <meta name="description" content="Projects - RAM DESING provides professional עיצוב פנים ודקורציה services. Specializing in דף נחיתה.">
+  <meta name="keywords" content="דף נחיתה, RAM DESING, עיצוב קירות דקורטיביים עם לדים, עיצוב קירות טפט לבית חדש עם לדים">
+  <meta name="robots" content="index, follow">
+  
+  <meta property="og:title" content="פרויקטים - RAM DESING">
+  <meta property="og:description" content="Projects - RAM DESING provides professional עיצוב פנים ודקורציה services. Specializing in דף נחיתה.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="פרויקטים - RAM DESING">
+  <meta name="twitter:description" content="Projects - RAM DESING provides professional עיצוב פנים ודקורציה services. Specializing in דף נחיתה.">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192x192.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512x512.png">
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+    <!-- Cookie Consent -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.css" />
+    <script src="https://cdn.jsdelivr.net/npm/vanilla-cookieconsent@3/dist/cookieconsent.umd.js"></script>
+    <!-- Mickidum Accessibility Toolbar -->
+    <script src="https://cdn.jsdelivr.net/gh/mickidum/acc_toolbar/acctoolbar/acctoolbar.min.js"></script>
+<!-- Zappy Analytics -->
+<script>
+(function() {
+  'use strict';
+  
+  // Configuration
+  var config = {
+    websiteId: 'f8e0a7bc-58ce-4920-aa0d-a7c178787f95',
+    apiUrl: 'https://api.zappy5.com/api/analytics/track',
+    sessionDuration: 30 * 60 * 1000, // 30 minutes
+    visitorDuration: 30 * 24 * 60 * 60 * 1000, // 30 days
+    trackPageViews: true,
+    trackClicks: true,
+    trackFormSubmissions: true
+  };
+  
+  // Generate or retrieve persistent visitor ID (30 days)
+  function getVisitorId() {
+    var visitorKey = 'zappy_visitor_' + config.websiteId;
+    var visitor = null;
+    
+    try {
+      visitor = localStorage.getItem(visitorKey);
+      if (visitor) {
+        var visitorData = JSON.parse(visitor);
+        var now = Date.now();
+        
+        // Check if visitor ID is still valid (30 days)
+        if (now - visitorData.created < config.visitorDuration) {
+          // Update last seen timestamp
+          visitorData.lastSeen = now;
+          localStorage.setItem(visitorKey, JSON.stringify(visitorData));
+          return visitorData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: LocalStorage not available');
+    }
+    
+    // Generate new visitor ID
+    var newVisitorId = 'zv_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      localStorage.setItem(visitorKey, JSON.stringify({
+        id: newVisitorId,
+        created: Date.now(),
+        lastSeen: Date.now()
+      }));
+    } catch (e) {
+      // Continue without local storage
+    }
+    
+    return newVisitorId;
+  }
+  
+  // Generate or retrieve session ID (30 minutes)
+  function getSessionId() {
+    var sessionKey = 'zappy_session_' + config.websiteId;
+    var session = null;
+    
+    try {
+      session = sessionStorage.getItem(sessionKey);
+      if (session) {
+        var sessionData = JSON.parse(session);
+        var now = Date.now();
+        
+        // Check if session is still valid
+        if (now - sessionData.timestamp < config.sessionDuration) {
+          // Update timestamp
+          sessionData.timestamp = now;
+          sessionStorage.setItem(sessionKey, JSON.stringify(sessionData));
+          return sessionData.id;
+        }
+      }
+    } catch (e) {
+      console.warn('Zappy Analytics: SessionStorage not available');
+    }
+    
+    // Generate new session ID
+    var newSessionId = 'zs_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+    
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({
+        id: newSessionId,
+        timestamp: Date.now()
+      }));
+    } catch (e) {
+      // Continue without session storage
+    }
+    
+    return newSessionId;
+  }
+  
+  var visitorId = getVisitorId();
+  var sessionId = getSessionId();
+  
+  // Track an event
+  function trackEvent(eventType, data) {
+    data = data || {};
+    
+    var eventData = {
+      website_id: config.websiteId,
+      event_type: eventType,
+      page_path: window.location.pathname,
+      referrer: document.referrer || 'direct',
+      visitor_id: visitorId,
+      session_id: sessionId,
+      metadata: data
+    };
+    
+    // Use sendBeacon if available (better for page unload events)
+    if (navigator.sendBeacon) {
+      var blob = new Blob([JSON.stringify(eventData)], { type: 'application/json' });
+      navigator.sendBeacon(config.apiUrl, blob);
+    } else {
+      // Fallback to fetch
+      fetch(config.apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(eventData),
+        keepalive: true
+      }).catch(function(error) {
+        console.warn('Zappy Analytics: Failed to track event', error);
+      });
+    }
+  }
+  
+  // Track page view
+  if (config.trackPageViews) {
+    trackEvent('pageview', {
+      title: document.title,
+      url: window.location.href
+    });
+  }
+  
+  // Track clicks on important elements
+  if (config.trackClicks) {
+    document.addEventListener('click', function(e) {
+      var target = e.target;
+      
+      // Track button clicks (counted as actions)
+      if (target.tagName === 'BUTTON' || target.closest('button')) {
+        var button = target.tagName === 'BUTTON' ? target : target.closest('button');
+        trackEvent('click', {
+          element: 'button',
+          text: button.textContent.trim().substring(0, 100),
+          id: button.id || null,
+          class: button.className || null
+        });
+      }
+      
+      // Track link clicks (navigation - not counted as actions)
+      else if (target.tagName === 'A' || target.closest('a')) {
+        var link = target.tagName === 'A' ? target : target.closest('a');
+        trackEvent('navigation', {
+          element: 'link',
+          text: link.textContent.trim().substring(0, 100),
+          href: link.href,
+          external: link.hostname !== window.location.hostname
+        });
+      }
+    }, true);
+  }
+  
+  // Track form submissions
+  if (config.trackFormSubmissions) {
+    document.addEventListener('submit', function(e) {
+      var form = e.target;
+      
+      trackEvent('form_submit', {
+        form_id: form.id || null,
+        form_name: form.name || null,
+        form_action: form.action || null,
+        form_method: form.method || 'GET'
+      });
+    }, true);
+  }
+  
+  // Track time on page (send on page unload)
+  var pageLoadTime = Date.now();
+  
+  window.addEventListener('beforeunload', function() {
+    var timeOnPage = Math.floor((Date.now() - pageLoadTime) / 1000); // in seconds
+    
+    trackEvent('page_unload', {
+      time_on_page: timeOnPage,
+      page_path: window.location.pathname
+    });
+  });
+  
+  // Expose tracking function globally for custom events
+  window.zappyAnalytics = {
+    track: trackEvent,
+    getVisitorId: function() { return visitorId; },
+    getSessionId: function() { return sessionId; }
+  };
+  
+})();
+</script>
+<!-- End Zappy Analytics -->
+
+    <style id="zappy-dropdown-submenu-styles">
+      /* ========== DESKTOP DROPDOWN SUBMENU STYLES ========== */
+      /* Base styles for dropdown submenus - parent must be positioned */
+      .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { position: relative; }
+      /* Submenu base - hidden by default */
+      .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { display: block !important; position: absolute !important; top: 100%; left: 0; min-width: 220px; background: white; border-radius: 8px; box-shadow: 0 8px 25px rgba(0,0,0,0.15); padding: 8px 0; opacity: 0; visibility: hidden; transform: translateY(10px); transition: all 0.3s ease; z-index: 1000; list-style: none; pointer-events: none; }
+      /* CRITICAL: Desktop hover styles to show dropdown */
+      .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Submenu item styling */
+      .sub-menu li { list-style: none; margin: 0; padding: 0; }
+      .sub-menu a { display: block !important; padding: 10px 16px !important; color: #333 !important; font-weight: 500; text-decoration: none; white-space: nowrap; transition: background-color 0.2s; }
+      .sub-menu a:hover { background-color: #f5f5f5; }
+      /* RTL (Hebrew/Arabic) dropdown positioning */
+      [dir="rtl"] .nav-menu .sub-menu, [dir="rtl"] nav .sub-menu, [dir="rtl"] .navbar .sub-menu, html[lang="he"] .nav-menu .sub-menu, html[lang="he"] nav .sub-menu, html[lang="he"] .navbar .sub-menu, html[lang="ar"] .nav-menu .sub-menu, html[lang="ar"] nav .sub-menu, html[lang="ar"] .navbar .sub-menu { left: auto !important; right: 0 !important; }
+      /* Hide empty dropdown menus */
+      .sub-menu:empty, .sub-menu:not(:has(li:not(.zappy-hidden-menu-item))), .sub-menu:not(:has(li)) { display: none !important; opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
+      /* Desktop: show submenu on Menu Group hover */
+      li:has(.menu-group-title):hover > .sub-menu { opacity: 1 !important; visibility: visible !important; transform: translateY(0) !important; pointer-events: auto !important; }
+      /* Menu Group title styling */
+      .nav-menu > li > .menu-group-title, #navMenu > li > .menu-group-title { display: inline-block; padding: 0.5rem 1rem; cursor: default; user-select: none; }
+      
+      /* ========== MOBILE SUBMENU STYLES ========== */
+      @media (max-width: 768px) {
+        .nav-menu .sub-menu, nav .sub-menu, .navbar .sub-menu, #navMenu .sub-menu { position: static !important; transform: none !important; box-shadow: none !important; background: transparent !important; max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; transition: max-height 0.3s ease, opacity 0.3s ease; padding: 0 !important; border-radius: 0 !important; }
+        .sub-menu.mobile-expanded { max-height: 500px !important; opacity: 1 !important; visibility: visible !important; padding: 8px 0 8px 16px !important; }
+        [dir="rtl"] .sub-menu.mobile-expanded, html[lang="he"] .sub-menu.mobile-expanded { padding: 8px 16px 8px 0 !important; }
+        /* Disable hover behavior on mobile */
+        .nav-menu li:hover > .sub-menu, nav li:hover > .sub-menu, .navbar li:hover > .sub-menu, #navMenu li:hover > .sub-menu { opacity: 0; visibility: hidden; pointer-events: none; }
+        .nav-menu li > .sub-menu.mobile-expanded, nav li > .sub-menu.mobile-expanded, .navbar li > .sub-menu.mobile-expanded, #navMenu li > .sub-menu.mobile-expanded { opacity: 1 !important; visibility: visible !important; pointer-events: auto !important; }
+        .nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu) { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+        .nav-menu li:has(.sub-menu) > a, nav li:has(.sub-menu) > a, .navbar li:has(.sub-menu) > a, #navMenu li:has(.sub-menu) > a { flex: 1 !important; }
+        .nav-menu li:has(.sub-menu) > a [class*="chevron"], .nav-menu li:has(.sub-menu) > a [class*="arrow"], .nav-menu li:has(.sub-menu) > a .fa-chevron-down, .nav-menu li:has(.sub-menu) > a .fa-angle-down, nav li:has(.sub-menu) > a [class*="chevron"], nav li:has(.sub-menu) > a [class*="arrow"], #navMenu li:has(.sub-menu) > a [class*="chevron"], #navMenu li:has(.sub-menu) > a [class*="arrow"] { display: none !important; visibility: hidden !important; }
+        .mobile-submenu-toggle { display: flex !important; align-items: center !important; justify-content: center !important; width: 44px !important; height: 44px !important; background: transparent !important; border: none !important; cursor: pointer !important; }
+        .mobile-submenu-toggle::after { content: '' !important; width: 0 !important; height: 0 !important; border-left: 6px solid transparent !important; border-right: 6px solid transparent !important; border-top: 7px solid currentColor !important; transition: transform 0.3s ease !important; }
+        .mobile-submenu-toggle.expanded::after { transform: rotate(180deg) !important; }
+        .nav-menu li:has(.sub-menu) > .sub-menu, nav li:has(.sub-menu) > .sub-menu { flex-basis: 100% !important; width: 100% !important; }
+        .sub-menu a { padding: 10px 0 !important; display: block !important; }
+        .nav-menu li:has(.sub-menu) > .menu-group-title, nav li:has(.sub-menu) > .menu-group-title, .navbar li:has(.sub-menu) > .menu-group-title, #navMenu li:has(.sub-menu) > .menu-group-title { flex: 1 !important; }
+      }
+      @media (min-width: 769px) { .mobile-submenu-toggle { display: none !important; } }
+    </style>
+</head>
+<body>
+  <nav class="navbar" dir="rtl">
+  <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+    <svg class="hamburger-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+    <svg class="close-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" style="display:none;">
+      <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  
+  <button class="phone-header-btn" aria-label="Call">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+    </svg>
+  </button>
+  
+  <div class="nav-container">
+    <div class="nav-brand">
+      <a href="/" class="logo-link">
+        <img src="/assets/ram-desing-logo.webp" alt="RAM DESING" class="logo" />
+      </a>
+    </div>
+    
+    <ul class="nav-menu" id="navMenu"><li><a href="/about">אודות</a></li><li><a href="/projects">פרויקטים</a></li></ul>
+    
+    <div class="nav-cta-container">
+      <a href="/contact" class="nav-cta-btn">צור קשר</a>
+    </div>
+  </div>
+</nav>
+  
+  <main>
+    <section class="projects-portfolio-section" data-layout-spec="Projects-portfolio">
+  <div class="projects-portfolio-container">
+    <div class="projects-portfolio-header">
+      <h1>עבודות נבחרות</h1>
+      <h3>קירות דקורטיביים, תאורת לד מדויקת וגימורים ברמה הגבוהה ביותר</h3>
+      <p>כל פרויקט משקף את המחויבות שלנו לעיצוב ייחודי, חומרים איכוtiים ודיוק מושלם בביצוע. מקירות טפט מרהיבים ועד תאורת לד מותאמת אישית, אנחנו יוצרים חללים שמשלבים אסתטיקה ופונקציונליות.</p>
+    </div>
+
+    <div class="projects-portfolio-grid">
+      <div class="projects-portfolio-tile projects-portfolio-tile-large">
+        <img data-placeholder="projects-portfolio-image-1" data-context="Luxurious modern living room interior with decorative wall featuring LED strip lighting, elegant wallpaper with geometric patterns, ambient lighting creating dramatic shadows, sophisticated color palette of dark grays and warm accents, professional interior design photography" width="800" height="900" src="/assets/site-projects-portfolio-image-1.webp" alt="פרויקט עיצוב סלון מודרני עם קיר דקורטיבי ותאורת לד">
+        <div class="projects-portfolio-tile-content">
+          <h3>סלון מודרני עם קיר טפט גיאומטרי</h3>
+          <p>שילוב של טפט תלת-ממדי עם פסי לד נסתרים ליצירת אווירה דרמטית ומרשימה</p>
+        </div>
+      </div>
+
+      <div class="projects-portfolio-cluster">
+        <div class="projects-portfolio-tile">
+          <img data-placeholder="projects-portfolio-image-2" data-context="Elegant bedroom with decorative accent wall, soft LED backlighting behind headboard, textured wallpaper in neutral tones, cozy and intimate atmosphere, professional interior design" width="600" height="400" src="/assets/site-projects-portfolio-image-2.webp" alt="עיצוב חדר שינה עם קיר דקורטיבי ותאורה רכה">
+          <div class="projects-portfolio-tile-content">
+            <h3>חדר שינה עם תאורת רקע</h3>
+            <p>קיר מרופד עם תאורת לד עדינה מאחורי ראש המיטה ליצירת אווירה אינטימית</p>
+          </div>
+        </div>
+
+        <div class="projects-portfolio-tile">
+          <img data-placeholder="projects-portfolio-image-3" data-context="Contemporary dining room with feature wall, decorative LED lighting strips along ceiling edges, modern wallpaper design, warm ambient lighting, elegant interior design" width="600" height="400" src="/assets/site-projects-portfolio-image-3.webp" alt="חדר אוכל עם קיר מדגיש ותאורת לד">
+          <div class="projects-portfolio-tile-content">
+            <h3>פינת אוכל עם קיר מדגיש</h3>
+            <p>טפט בעיצוב עכשווי עם פסי לד בתקרה המדגישים את האווירה החמה</p>
+          </div>
+        </div>
+
+        <div class="projects-portfolio-tile">
+          <img data-placeholder="projects-portfolio-image-4" data-context="Modern home office with decorative wall panels, integrated LED task lighting, minimalist design, professional workspace with ambient lighting, clean lines" width="600" height="400" src="/assets/site-projects-portfolio-image-4.webp" alt="משרד ביתי עם פאנלים דקורטיביים">
+          <div class="projects-portfolio-tile-content">
+            <h3>משרד ביתי מינימליסטי</h3>
+            <p>פאנלים תלת-ממדיים עם תאורת עבודה משולבת ליצירת סביבת עבודה מקצועית</p>
+          </div>
+        </div>
+
+        <div class="projects-portfolio-tile">
+          <img data-placeholder="projects-portfolio-image-5" data-context="Luxury bathroom with decorative wall tiles, LED mirror lighting, modern design with ambient strip lighting, spa-like atmosphere, high-end interior design" width="600" height="400" src="/assets/site-projects-portfolio-image-5.webp" alt="אמבטיה יוקרתית עם תאורת לד">
+          <div class="projects-portfolio-tile-content">
+            <h3>אמבטיה ספא עם תאורה אווירתית</h3>
+            <p>אריחים דקורטיביים עם תאורת לד סביב המראה ליצירת חוויית ספא ביתית</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects-portfolio-bottom-row">
+      <div class="projects-portfolio-tile">
+        <img data-placeholder="projects-portfolio-image-6" data-context="Modern entrance hallway with decorative wall feature, LED accent lighting along walls, elegant wallpaper design, welcoming atmosphere, contemporary interior design" width="600" height="400" src="/assets/site-projects-portfolio-image-6.webp" alt="מבואה מעוצבת עם תאורת לד">
+        <div class="projects-portfolio-tile-content">
+          <h3>מבואה מרשימה עם קיר מעוצב</h3>
+          <p>טפט מעוצב עם פסי לד לאורך הקירות ליצירת כניסה מזמינה ומרשימה</p>
+        </div>
+      </div>
+
+      <div class="projects-portfolio-tile">
+        <img data-placeholder="projects-portfolio-image-7" data-context="Contemporary kids room with playful decorative wall, colorful LED lighting effects, modern wallpaper with fun patterns, creative interior design for children" width="600" height="400" src="/assets/site-projects-portfolio-image-7.webp" alt="חדר ילדים עם קיר דקורטיבי צבעוני">
+        <div class="projects-portfolio-tile-content">
+          <h3>חדר ילדים עם קיר אינטראקטיבי</h3>
+          <p>טפט צבעוני עם תאורת לד משתנה ליצירת חלל משחק יצירתי ומעורר דמיון</p>
+        </div>
+      </div>
+
+      <div class="projects-portfolio-tile">
+        <img data-placeholder="projects-portfolio-image-8" data-context="Elegant home bar area with decorative backlit wall, LED strip lighting behind shelves, luxury interior design, ambient mood lighting, sophisticated atmosphere" width="600" height="400" src="/assets/site-projects-portfolio-image-8.webp" alt="פינת בר ביתית עם תאורה מיוחדת">
+        <div class="projects-portfolio-tile-content">
+          <h3>פינת בר עם תאורה מיוחדת</h3>
+          <p>קיר מואר מאחור עם פסי לד מאחורי המדפים ליצירת אווירה יוקרתית ומיוחדת</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-capabilities-section" data-layout-spec="Projects-capabilities">
+  <div class="divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="glowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#FF4FD8;stop-opacity:0.7"></stop>
+          <stop offset="50%" style="stop-color:#6E5BFF;stop-opacity:0.8"></stop>
+          <stop offset="100%" style="stop-color:#17CFE3;stop-opacity:0.6"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,120 L0,80 L1200,20 L1200,120 Z" fill="var(--bg-light)"></path>
+      <path d="M0,80 L1200,20" stroke="url(#glowGradient)" stroke-width="2" fill="none" filter="drop-shadow(0 0 8px rgba(110,91,255,0.6))"></path>
+    </svg>
+  </div>
+
+  <div class="capabilities-container">
+    <div class="capabilities-header">
+      <h2>מה אנחנו יכולים ליצור</h2>
+      <p class="intro-text">אנחנו ב-RAM DESIGN מתמחים בעיצוב קירות דקורטיביים ייחודיים שמשלבים טכנולוגיית תאורת LED מתקדמת, חומרים יוקרתיים ופתרונות עיצוב מותאמים אישית. כל פרויקט מתוכנן בקפידה כדי ליצור חוויה ויזואלית מרהיבה שמשדרגת כל חלל.</p>
+    </div>
+
+    <div class="capabilities-grid">
+      <div class="capability-card">
+        <h3>מערכות קיר דקורטיביות</h3>
+        <p>עיצוב והתקנת קירות תלת-ממדיים עם טקסטורות ייחודיות, פאנלים מעוצבים וחיפויים אומנותיים שיוצרים נקודת מוקד דרמטית בכל חלל. התוצאה: קיר שהופך ליצירת אמנות חיה.</p>
+      </div>
+
+      <div class="capability-card">
+        <h3>פירוט מוכן LED</h3>
+        <p>תכנון מדויק של תשתיות תאורה נסתרות, תעלות LED משולבות ומערכות תאורה עקיפה שיוצרות אפקטים אורתיים מרהיבים. התוצאה: תאורה שמדגישה את העיצוב ויוצרת אווירה ייחודית.</p>
+      </div>
+
+      <div class="capability-card">
+        <h3>תיאום חומרים יוקרתיים</h3>
+        <p>בחירה ושילוב של חומרי גלם איכותיים - עץ טבעי, אבן מעוצבת, זכוכית, מתכות ייחודיות וחומרים מודרניים. התוצאה: שילוב הרמוני של טקסטורות שמעניק לחלל אופי פרימיום.</p>
+      </div>
+
+      <div class="capability-card">
+        <h3>קומפוזיציית נישות מובנות</h3>
+        <p>עיצוב נישות תצוגה משולבות, מדפים צפים ואלמנטים אדריכליים תלת-ממדיים שמשלבים פונקציונליות עם אסתטיקה. התוצאה: פתרונות אחסון ותצוגה שהופכים לחלק מהעיצוב.</p>
+      </div>
+
+      <div class="capability-card">
+        <h3>אסטרטגיית טקסטורות משטח</h3>
+        <p>יצירת משחקי טקסטורה מתוחכמים - שילוב של משטחים חלקים, מחוספסים, מבריקים ומאטים שיוצרים עומק ויזואלי ועניין חזותי. התוצאה: קיר דינמי שמשנה אופי לאורך היום.</p>
+      </div>
+
+      <div class="capability-card">
+        <h3>פירוט גימור סופי</h3>
+        <p>ליטוש אחרון של כל פרט - צביעה מקצועית, הגנות משטח, אטימות וטיפולים מיוחדים שמבטיחים עמידות ואסתטיקה לאורך זמן. התוצאה: עבודה מושלמת שנראית כמו ביום הראשון שנים קדימה.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-materials-section" data-layout-spec="Projects-materials">
+  <div class="projects-materials-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,60 L0,30 L400,30 L400,0 L800,0 L800,30 L1200,30 L1200,60 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+  <div class="projects-materials-container">
+    <div class="projects-materials-grid">
+      <div class="projects-materials-images">
+        <div class="projects-materials-image-grid">
+          <div class="projects-materials-image-item">
+            <img data-placeholder="projects-materials-image-1" data-context="Extreme close-up of a luxury wall panel seam showing precision edge detail with subtle LED glow line, dark moody lighting, technical photography, shallow depth of field, interior design materials" width="300" height="300" src="/assets/site-projects-materials-image-1.webp" alt="פרט תפר קיר דקורטיבי עם תאורת LED">
+          </div>
+          <div class="projects-materials-image-item">
+            <img data-placeholder="projects-materials-image-2" data-context="Close-up of reflective wall finish material with controlled light highlights, showing texture and depth, dark background, professional interior design photography" width="300" height="300" src="/assets/site-projects-materials-image-2.webp" alt="גימור קיר רפלקטיבי עם הדגשות אור">
+          </div>
+          <div class="projects-materials-image-item">
+            <img data-placeholder="projects-materials-image-3" data-context="Macro shot of wall panel profile edge showing material thickness and precision cut, LED strip integrated into groove, dark technical aesthetic" width="300" height="300" src="/assets/site-projects-materials-image-3.webp" alt="פרופיל קצה פאנל קיר עם רצועת LED">
+          </div>
+          <div class="projects-materials-image-item">
+            <img data-placeholder="projects-materials-image-4" data-context="Detail shot of LED glow lines embedded in decorative wall surface, showing soft cyan light diffusion through material, dark moody interior photography" width="300" height="300" src="/assets/site-projects-materials-image-4.webp" alt="קווי זוהר LED משולבים בקיר דקורטיבי">
+          </div>
+        </div>
+      </div>
+      <div class="projects-materials-content">
+        <h2 class="projects-materials-title">חומרים וגימורים</h2>
+        <p class="projects-materials-text">בחירת החומרים היא אחת ההחלטות המשמעותיות ביותר בעיצוב קירות דקורטיביים. כל חומר משפיע באופן ישיר על אופן שבו האור מתפזר במרחב, על תחושת העומק והממדיות של הקיר, ועל העמידות לאורך זמן. אנו עובדים עם מגוון חומרים פרימיום - מפאנלים מרוקמים ועד משטחים רפלקטיביים - כדי להשיג את האפקט המדויק שהלקוח מחפש.</p>
+        <p class="projects-materials-text">כל פרויקט דורש התאמה ייחודית של החומר לסביבה: רמת הלחות, חשיפה לאור, דרישות תחזוקה, ואופי השימוש במרחב. אנו מתייעצים עם הלקוח לגבי כל פרמטר כדי לוודא שהבחירה תהיה לא רק יפה אלא גם פרקטית ועמידה לאורך שנים.</p>
+        <div class="projects-materials-list">
+          <div class="projects-materials-list-item">
+            <h3 class="projects-materials-list-title">דיוק קצוות</h3>
+            <p class="projects-materials-list-text">כל תפר, כל חיבור וכל קצה מעובדים בדיוק מילימטרי. אנו משתמשים בכלי חיתוך מתקדמים וטכניקות התקנה מקצועיות כדי להבטיח שהקווים יהיו נקיים, חדים ומושלמים. הקפדה על דיוק זה היא מה שמבדיל עבודה מקצועית מעבודה חובבנית.</p>
+          </div>
+          <div class="projects-materials-list-item">
+            <h3 class="projects-materials-list-title">בקרת השתקפות</h3>
+            <p class="projects-materials-list-text">חומרים שונים מגיבים באופן שונה לאור - חלקם סופגים, חלקם מחזירים, וחלקם מפזרים. אנו מתכננים את רמת ההשתקפות של כל משטח בהתאם לתאורה הקיימת ולאפקט הרצוי. זה כולל שילוב של משטחים מט, סאטן ומבריקים באותו פרויקט ליצירת עומק ודינמיות.</p>
+          </div>
+          <div class="projects-materials-list-item">
+            <h3 class="projects-materials-list-title">תחזוקה לטווח ארוך</h3>
+            <p class="projects-materials-list-text">אנו בוחרים חומרים שלא רק נראים מדהים ביום הראשון, אלא גם שומרים על המראה שלהם לאורך שנים. זה כולל עמידות לשחיקה, קלות ניקוי, התנגדות לדהייה מאור שמש, ויציבות מבנית. כל חומר מלווה בהנחיות תחזוקה ברורות כדי להבטיח אריכות ימים מקסימלית.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="projects-success-stories-section" data-layout-spec="Projects-success-stories">
+  <div class="projects-success-stories-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,80 L0,55 Q150,45 300,50 T600,48 Q750,52 900,47 T1200,52 L1200,80 Z" fill="var(--bg-light)"></path>
+    </svg>
+  </div>
+  
+  <div class="projects-success-stories-container">
+    <div class="projects-success-stories-header">
+      <h2>טרנספורמציות שנראות מושלם במצלמה ובחיים</h2>
+      <p>כל פרויקט מספר סיפור של שינוי אמיתי – מרחבים שהפכו לחוויה ויזואלית מרהיבה עם תאורת LED מדויקת ועיצוב קירות ייחודי שמותאם לאישיות הלקוח.</p>
+    </div>
+
+    <div class="projects-success-stories-grid">
+      <article class="projects-success-stories-card">
+        <h3>דירת יוקרה בתל אביב</h3>
+        <p>הפכנו סלון סטנדרטי למרחב אמנותי עם קיר טפט תלת-מימדי ורצועות LED נסתרות שיוצרות אפקט צף. התוצאה: חלל דרמטי שמושך את העין ומרגיש כמו גלריה פרטית.</p>
+        <div class="projects-success-stories-images">
+          <img data-placeholder="projects-success-stories-image-1" data-context="Interior design detail shot showing 3D textured decorative wall panel with hidden LED strip lighting creating floating effect in luxury Tel Aviv apartment living room, modern minimalist style, close-up of geometric pattern" width="280" height="200" src="/assets/site-projects-success-stories-image-1.webp" alt="פרט תאורת LED בקיר דקורטיבי תלת-מימדי">
+          <img data-placeholder="projects-success-stories-image-2" data-context="Wide angle interior design photo of complete luxury living room in Tel Aviv with illuminated 3D decorative wall, modern furniture, ambient LED lighting, sophisticated atmosphere, evening mood" width="380" height="200" src="/assets/site-projects-success-stories-image-2.webp" alt="מבט רחב על הסלון המעוצב עם קיר דקורטיבי מואר">
+        </div>
+      </article>
+
+      <article class="projects-success-stories-card">
+        <h3>בית חדש בהרצליה</h3>
+        <p>עיצבנו קיר טפט מותאם אישית בחדר השינה עם מערכת תאורה חכמה שמשתנה לפי שעות היום. הלקוחות מדווחים על שינוי משמעותי באווירה ובתחושת המרחב – מודרני, אלגנטי ומרגיע.</p>
+        <div class="projects-success-stories-images">
+          <img data-placeholder="projects-success-stories-image-3" data-context="Close-up detail of custom wallpaper with integrated smart LED lighting system in modern bedroom, textured surface, warm ambient glow, Herzliya luxury home interior design" width="280" height="200" src="/assets/site-projects-success-stories-image-3.webp" alt="פרט קיר טפט מותאם אישית עם תאורה חכמה">
+          <img data-placeholder="projects-success-stories-image-4" data-context="Full bedroom interior design shot showing complete custom wallpaper installation with smart LED lighting, modern furniture, elegant peaceful atmosphere, Herzliya new home" width="380" height="200" src="/assets/site-projects-success-stories-image-4.webp" alt="חדר שינה שלם עם קיר טפט מעוצב ותאורה חכמה">
+        </div>
+      </article>
+
+      <article class="projects-success-stories-card">
+        <h3>משרד היי-טק ברמת החייל</h3>
+        <p>יצרנו קיר מיתוג ייחודי עם לוגו תלת-מימדי מואר ב-LED נסתר. הקיר הפך לנקודת המוקד של המשרד, משדר מקצועיות וחדשנות, ומשמש כרקע מושלם לפגישות ולצילומים.</p>
+        <div class="projects-success-stories-images">
+          <img data-placeholder="projects-success-stories-image-5" data-context="Detail shot of 3D illuminated logo on branded wall with hidden LED backlighting, corporate hi-tech office design, modern professional look, Ramat HaHayal Tel Aviv" width="280" height="200" src="/assets/site-projects-success-stories-image-5.webp" alt="פרט לוגו תלת-מימדי מואר בקיר מיתוג">
+          <img data-placeholder="projects-success-stories-image-6" data-context="Wide office interior showing complete branded wall installation with 3D LED-lit logo, modern hi-tech workspace, professional meeting area, Ramat HaHayal office" width="380" height="200" src="/assets/site-projects-success-stories-image-6.webp" alt="מבט רחב על קיר המיתוג במשרד היי-טק">
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="projects-cta-section" data-layout-spec="Projects-cta">
+  <!-- Diagonal Divider Transition -->
+  <div class="projects-cta-divider-wrapper">
+    <svg data-no-icon-edit="true" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="diagonalGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" style="stop-color:rgba(110,91,255,0.18);stop-opacity:1"></stop>
+          <stop offset="50%" style="stop-color:rgba(110,91,255,0.08);stop-opacity:1"></stop>
+          <stop offset="100%" style="stop-color:rgba(18,19,22,0);stop-opacity:1"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M0,120 L0,0 L1200,120 L1200,120 Z" fill="url(#diagonalGlow)"></path>
+      <path d="M0,120 L0,20 L1200,120 L1200,120 Z" fill="var(--bg-dark)"></path>
+    </svg>
+  </div>
+
+  <div class="projects-cta-container">
+    <!-- Neon Frame Accent -->
+    <div class="projects-cta-neon-frame" aria-hidden="true"></div>
+
+    <!-- Content Block -->
+    <div class="projects-cta-content">
+      <h2 class="projects-cta-heading">רוצה שהפרויקט שלך ייראה מעודן ומדויק כמו שראית?</h2>
+      <p class="projects-cta-text">בואו לייעוץ קצר ונגדיר יחד את הכיוון הקונספטואלי שיהפוך את החלל שלכם למרחב ייחודי עם קירות דקורטיביים ותאורת לד מושלמת.</p>
+      
+      <div class="projects-cta-buttons">
+        <a href="#contact" class="projects-cta-btn projects-cta-btn-primary">צור קשר</a>
+        <a href="#about" class="projects-cta-btn projects-cta-btn-secondary">אודות</a>
+      </div>
+    </div>
+  </div>
+</section>
+  </main>
+  
+  <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-grid">
+      <div class="footer-column footer-about">
+        <img src="/assets/ram-desing-logo.webp" alt="RAM DESING" class="logo" />
+        <p class="footer-description">מעצבים חללים ייחודיים שמשקפים את האישיות והסגנון שלכם. עיצוב פנים ודקורציה ברמה הגבוהה ביותר.</p>
+      </div>
+      
+      <div class="footer-column footer-links">
+        <h3 class="footer-title">קישורים מהירים</h3>
+        <ul class="footer-nav">
+          <li><a href="/about">אודות</a></li>
+          <li><a href="/projects">פרויקטים</a></li>
+          <li><a href="/contact">צור קשר</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-contact">
+        <h3 class="footer-title">יצירת קשר</h3>
+        <ul class="contact-list">
+          <li>
+            <i class="fas fa-envelope"></i>
+            <a href="mailto:[business_email]">[business_email]</a>
+          </li>
+          <li>
+            <i class="fas fa-phone"></i>
+            <a href="tel:[business_phone]">[business_phone]</a>
+          </li>
+          <li><a href="/"><i class="fas fa-map-marker-alt"></i>
+            <span>[business_address]</span></a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column footer-social">
+        <h3 class="footer-title">עקבו אחרינו</h3>
+        <div class="social-links">
+          <a href="[facebook_handle]" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="[instagram_handle]" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="[whatsapp_handle]" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="footer-legal">
+        <a href="/privacy">מדיניות פרטיות</a>
+        <span class="separator">|</span>
+        <a href="/terms">תנאים והגבלות</a>
+        <span class="separator">|</span>
+        <a href="/accessibility">הצהרת נגישות</a>
+      </div>
+      <div class="footer-copyright">
+        <p>© 2026 RAM DESING. כל הזכויות שמורות.</p>
+      </div>
+      <div class="footer-attribution">
+        <a href="https://zappy5.com" target="_blank" class="zappy-attribution">Generated by Zappy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  
+  <a href="https://wa.me/[whatsapp_handle]" class="whatsapp-float" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  
+  <script src="/script.js"></script>
+
+    <div data-integration="accessibility:toolbar"></div>
+
+    <script id="zappy-mobile-submenu-script">
+    (function() {
+      function initMobileSubmenuToggles() {
+        if (window.innerWidth > 768) {
+          document.querySelectorAll('.mobile-submenu-toggle').forEach(function(btn) { btn.remove(); });
+          document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) { menu.classList.remove('mobile-expanded'); });
+          return;
+        }
+        var items = document.querySelectorAll('.nav-menu li:has(.sub-menu), nav li:has(.sub-menu), .navbar li:has(.sub-menu), #navMenu li:has(.sub-menu)');
+        items.forEach(function(li) {
+          if (li.querySelector('.mobile-submenu-toggle')) return;
+          var submenu = li.querySelector('.sub-menu');
+          var parentLink = li.querySelector(':scope > a');
+          if (!submenu || !parentLink) return;
+          var toggleBtn = document.createElement('button');
+          toggleBtn.className = 'mobile-submenu-toggle';
+          toggleBtn.setAttribute('aria-label', 'Toggle submenu');
+          toggleBtn.setAttribute('type', 'button');
+          parentLink.insertAdjacentElement('afterend', toggleBtn);
+          toggleBtn.addEventListener('click', function(e) {
+            e.preventDefault(); e.stopPropagation();
+            document.querySelectorAll('.sub-menu.mobile-expanded').forEach(function(menu) {
+              if (menu !== submenu) { menu.classList.remove('mobile-expanded'); var t = menu.parentElement.querySelector('.mobile-submenu-toggle'); if(t) t.classList.remove('expanded'); }
+            });
+            submenu.classList.toggle('mobile-expanded');
+            toggleBtn.classList.toggle('expanded');
+          });
+        });
+      }
+      if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', initMobileSubmenuToggles); }
+      else { initMobileSubmenuToggles(); }
+      var resizeTimer; window.addEventListener('resize', function() { clearTimeout(resizeTimer); resizeTimer = setTimeout(initMobileSubmenuToggles, 250); });
+      // Re-initialize when mobile menu becomes visible (MutationObserver)
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.type === 'attributes') {
+            var target = mutation.target;
+            if (target.classList && (target.classList.contains('active') || target.classList.contains('open'))) {
+              setTimeout(initMobileSubmenuToggles, 100);
+            }
+          }
+        });
+      });
+      setTimeout(function() {
+        document.querySelectorAll('.mobile-menu, .nav-menu, #navMenu, nav').forEach(function(menu) {
+          observer.observe(menu, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+      }, 500);
+    })();
+    </script>
+</body></html>

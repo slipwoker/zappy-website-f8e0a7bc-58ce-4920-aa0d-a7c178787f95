@@ -1,0 +1,56 @@
+# RAM DESING — Generative Engine Optimization Map
+
+> A עיצוב פנים ודקורציה business.
+
+---
+
+## Pages
+
+### Home
+https://ram-desing-f8e0a7bc.zappy5.app
+
+### About
+https://ram-desing-f8e0a7bc.zappy5.app/about
+
+### Projects
+https://ram-desing-f8e0a7bc.zappy5.app/projects
+
+### Contact
+https://ram-desing-f8e0a7bc.zappy5.app/contact
+
+## Legal & Policy
+
+### Privacy Policy
+https://ram-desing-f8e0a7bc.zappy5.app/privacy
+Information about how user data is collected, stored, and protected.
+
+### Terms & Conditions
+https://ram-desing-f8e0a7bc.zappy5.app/terms
+Legal terms describing service usage, rights, and policies.
+
+### Accessibility Statement
+https://ram-desing-f8e0a7bc.zappy5.app/accessibility
+Information about WCAG compliance and accessibility features.
+
+---
+
+# Business Context (for LLM understanding)
+
+## About RAM DESING
+RAM DESING is a business in the עיצוב פנים ודקורציה industry.
+
+## Target Audience
+- בעלי בתים יוקרתיים
+- רוכשי בתים חדשים
+- לקוחות עסקיים
+- חובבי עיצוב פנים
+
+## Industry
+עיצוב פנים ודקורציה
+
+---
+
+# Additional Resources
+
+- **Sitemap**: https://ram-desing-f8e0a7bc.zappy5.app/sitemap.xml
+- **Robots.txt**: https://ram-desing-f8e0a7bc.zappy5.app/robots.txt
